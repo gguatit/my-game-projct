@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamcore: Endless Corridors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 인게임 UI (항상 표시되지만 시작 시점에는 숨겨짐) -->
+    <div id="ui-layer" class="hidden">
+        <div id="crosshair">+</div>
+        <div id="objective">기억의 조각: <span id="item-count">0</span> / <span id="item-total">4</span></div>
+        <div id="hint-ui">[Q] 빛의 인도 (힌트)</div>
+    </div>
+
+    <!-- 스토리 텍스트 오버레이 -->
+    <div id="story-container">
+        <p id="story-text"></p>
+    </div>
+
+    <!-- 피격/추격 공포 효과 오버레이 -->
+    <div id="blood-overlay"></div>
+
+    <!-- 화면 암전 (스테이지 전환) 오버레이 -->
+    <div id="transition-overlay" class="hidden"></div>
+
+    <!-- 시작 화면 -->
+    <div id="start-screen" class="overlay">
+        <h1>끝없는 복도</h1>
+        <p class="subtitle">Liminal Space Survival</p>
+        <div class="instructions">
+            <p>[ 이동 ]: W, A, S, D | [ 점프 ]: Space</p>
+            <p>[ 시점 ]: 마우스</p>
+            <p>이 기괴한 공간에서 4개의 '기억의 조각'을 찾아 탈출하십시오.</p>
+            <br>
+            <p class="warning">※ 오디오가 포함되어 있습니다. 헤드폰 착용을 권장합니다.</p>
+        </div>
+        <button id="start-button">현실의 경계로 들어가기</button>
+    </div>
+
+    <!-- 엔딩 화면 -->
+    <div id="ending-screen" class="overlay hidden">
+        <h1 id="ending-title"></h1>
+        <p id="ending-desc"></p>
+        <button id="restart-button" style="display:none;">다시 시작하기</button>
+    </div>
+
+    <!-- ImportMap을 사용해 Three.js 모듈 경로 지정 (CDN 방식) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- 메인 게임 로직 (ES Module 방식) -->
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
